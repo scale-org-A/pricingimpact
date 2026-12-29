@@ -1,0 +1,214 @@
+server:
+  port: ${PORT:8087}
+  shutdown: graceful
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+  ssl:
+    false
+  redis:
+    ssl: false
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: dms-service
+  data:
+    mongodb:
+      auto-index-creation: true
+      uri: mongodb://localhost:27017/dms_pricing_platform_uat
+
+jhipster:
+  clientApp:
+    name: DMS
+fdk-extension:
+  version: v0.0.49
+
+#logging.level.com.sdk.common: INFO
+#logging:
+#  level:com.sdk.common: DEBUG
+#  pattern:
+#    console: "[%X{traceId}] %d{HH:mm:ss.SSS} [%t{10}] %-5level %logger{36} - %msg%n"
+
+app:
+  name: "@project.artifactId@"
+  version: "@project.version@"
+redis:
+  uri: 'redis://127.0.0.1:6379'
+  host: '127.0.0.1'
+  port: '6379'
+  max-total: 1100
+  max-idle: 16
+  min-idle: 16
+  idle-time: 60
+  eviction: 30
+  tests: 3
+
+ext:
+  api_key: "669db1019cc55fa9898d8102" #Key needs to be replaced with extension api_key of partners
+  api_secret: "cwOETYi_FIUcpC-" #Key needs to be replaced with extension api_secret of partners
+  scopes: "company/saleschannel"
+  base_url: "https://c16vmm-ip-106-51-198-204.tunnelmole.net"
+  access_mode: "offline"
+  cluster: "https://api.jmpx3.de"
+  #application id
+  ajio_application_id: "65e7fc90eb9bcd17153a994c"
+  #  netmeds_application_id: "64f604f242bb73c2e1a42aef"
+  #token
+  #  ajio_application_token: "W4Y6oXBbJ"
+  #companyId
+  ajio_company_id: "33"
+  pbg_company_id: "170"
+  ajio_dist_company_id: "1768"
+  #  netmeds_company_id: "169"
+  payment_url: ""
+  webhook:
+    api_path: "/event/webhook"
+    notification_email: "kunjverma@fynd-external.com"
+    subscribed_saleschannel: "All"
+    event_map:
+      - name: "product/create"
+        handler: productCreateHandler
+        category: "company"
+        version: 3
+      - name: "product/update"
+        handler: productCreateHandler
+        category: "company"
+        version: 3
+      - name: "brand/create"
+        handler: brandCreateHandler
+        category: "company"
+        version: 1
+      - name: "brand/update"
+        handler: brandCreateHandler
+        category: "company"
+        version: 1
+      - name: "product-size/create"
+        handler: productSizeHandler
+        category: "company"
+        version: 2
+      - name: "product-size/update"
+        handler: productSizeHandler
+        category: "company"
+        version: 2
+
+onboarding:
+  baseurl: "https://jio-dmsonboarding.extensions.jmpx2.de"
+  jwt:
+    secret: "secret"
+taxengine:
+  baseurl: "http://10.21.6.204:8080/paymentengine/tax-engine/v2"
+packExtension:
+  baseurl: "http://localhost:8088"
+  variant-api: "/api/v1/pack/{packJioCode}/variants"
+  hmac-secret: "accessKey"
+
+jio: "jio_"
+
+template:
+  folder: "src/main/templates"
+
+kafka:
+  consumer:
+    auto:
+      start: ${KAFKA_CONSUMER_AUTOSTART:false}
+
+instance:
+  orchestrator:
+    AJIO_B2B: AjioOrchestrator
+  template-tag-import:
+    AJIO_B2B: AjioTemplateTagImportHandler
+
+dbName: "dms_rcpl"
+
+dms-apis-header-properties:
+  domain_tenant_name_map:
+    #    "netmedswholesale.jmpx3.de": NETMEDS
+    "ajiobusiness.jmpx3.de": AJIO_B2B
+  application_id_tenant_name_map:
+    #    64f606d1fbc589ef2b972529: NETMEDS
+    646f8202c7a35794f6388623: AJIO_B2B
+    65e7fc90eb9bcd17153a994c: AJIO_DIST
+  company_id_tenant_name_map:
+    '33': AJIO_B2B
+    #    '101': NETMEDS
+    '1768': AJIO_DIST
+
+
+logging:
+  level:
+    com:
+      sdk:
+        common: INFO
+  #    org:
+  #      springframework:
+  #        data:
+  #          mongodb:
+  #            core:
+  #              MongoTemplate: DEBUG
+  #      apache:
+  #        kafka: DEBUG
+  cloud:
+    azure:
+      eventhubs:
+        connection-string: ""
+    function:
+      definition: consume
+    stream:
+      bindings:
+        consume-in-0:
+          destination: netmeds_rwos
+          group: netmeds_inventory
+
+pricing:
+  fynd_group: "PRICING_EXTN_FYND_PRODUCTS_UPDATE_CONSUMER"
+  fynd_topic: "PRICING_EXTN_FYND_PRODUCTS_UPDATE"
+  fynd_topic_partitions: 10
+  price_processor_group: "PRICING_EXTN_PRICE_PROCESS_CONSUMER"
+  price_processor_topic: "PRICING_EXTN_PRICE_PROCESS"
+  price_processor_topic_partitions: 10
+  rules_meta_group: "PRICING_EXTN_RULES_META_CONSUMER"
+  rules_meta_topic: "PRICING_EXTN_RULES_META"
+  rules_meta_topic_partitions: 10
+  hybris_price_topic: "PRICING_EXTN_HYBRIS_PRICE"
+  hybris_price_group: "PRICING_EXTN_HYBRIS_PRICE_CONSUMER"
+  hybris_price_topic_partitions: 10
+  hybris_price_ack_topic: "PRICING_EXTN_HYBRIS_PRICE_ACK"
+  hybris_price_ack_topic_partitions: 10
+  ajio_dist_cohort_topic: "FYND_SELLING_LOCATION_CREATED"
+  ajio_dist_cohort_group: "PRICING_EXTN_AJIO_DIST_COHORT_CONSUMER"
+  ajio_dist_price_update_topic: "PRICING_EXTN_AJIO_DIST_PRICE_UPDATE"
+  ajio_dist_price_update_group: "PRICING_EXTN_AJIO_DIST_PRICE_UPDATE_CONSUMER"
+  ajio_dist_price_update_topic_partitions: 20
+  price_impact_processor_group: "PRICING_EXTN_PRICE_IMPACT_PROCESS_CONSUMER"
+  price_impact_processor_topic: "PRICING_EXTN_PRICE_IMPACT_PROCESS"
+  price_impact_processor_topic_partitions: 10
+  kafka:
+    enable: true
+    auto_startup: true
+    bootstrap_servers: localhost:9092
+  departments:
+    d2c-fashion: 15289
+    d2c-fashion-men: 15290
+    d2c-fashion-boys: 15291
+    d2c-fashion-women: 15292
+    d2c-fashion-girls: 15293
+    d2c-fashion-infants: 15294
+taxEngine:
+  username: svc_falcon_user
+  password: Falconuat@2024
+  header:
+    lob: AJIOB2C
+    tenantId: AJIOB2C
+  traffic:
+    password: Userfs@123
+    username: svc_fulfillment_service
+    host: http://api.jioscm-uat.jio.com
+    header:
+      lob: AJIO_B2B
+      tenantId: AJIOB2B
+    tax:
+      endpoint: /tax-engine/cockpit/listHsnTaxDetailV2
+    breakup:
+      endpoint: /tax-engine/v2/calculateTax
+    token:
+      endpoint: /common-login-service/login

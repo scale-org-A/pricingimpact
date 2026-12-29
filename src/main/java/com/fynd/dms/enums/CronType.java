@@ -1,0 +1,8 @@
+package com.fynd.dms.enums;
+
+public enum CronType {
+  CRON_PROCESS_RULES,
+  REDRIVE_DLT_MESSAGES,
+  GENERATE_IMPACT_SHEET_CRON,
+  DISABLE_IMPACT_SHEET_CRON
+}
